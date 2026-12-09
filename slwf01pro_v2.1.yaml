@@ -24,7 +24,7 @@ esphome:
   # configuration and updates.
   project:
     name: SMLIGHT.SLWF-01Pro
-    version: "2.9"
+    version: "2.10"
 
 esp8266:
     board: esp12e
@@ -152,6 +152,20 @@ switch:
       midea_ac.beeper_on:
     turn_off_action:
       midea_ac.beeper_off:
+  - platform: template
+    name: ${friendly_name} Display Control UART
+    id: midea_display_uart
+    entity_category: config
+    icon: mdi:serial-port
+    optimistic: true
+    initial_state: false
+    restore_state:
+      state: KEEP
+      storage: flash
+    turn_on_action:
+      - lambda: 'id(midea_climate).set_display_control(esphome::midea::ac::DisplayControl::DISPLAY_CONTROL_UART);'
+    turn_off_action:
+      - lambda: 'id(midea_climate).set_display_control(esphome::midea::ac::DisplayControl::DISPLAY_CONTROL_AUTO);'
 
 # Sensor from HASS for setting up FollowMe temperature
 remote_transmitter:
