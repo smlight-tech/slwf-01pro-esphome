@@ -112,10 +112,6 @@ climate:
     num_attempts: 3                                   # Optional
     autoconf: true                                   # Autoconfigure most options.
     beeper: true                                      # Beep on commands.
-    # This unit accepts the display toggle over UART but does not advertise
-    # light control in its 0xB5 capabilities report, so AUTO (with the IR
-    # remote_transmitter below configured) would route the toggle to IR.
-    display_control: UART
     visual:                                           # Optional. Example of visual settings override.
       min_temperature: "${visual_min_temperature}"    # min: 17
       max_temperature: "${visual_max_temperature}"    # max: 30
@@ -156,6 +152,20 @@ switch:
       midea_ac.beeper_on:
     turn_off_action:
       midea_ac.beeper_off:
+  - platform: template
+    name: ${friendly_name} Display Control UART
+    id: midea_display_uart
+    entity_category: config
+    icon: mdi:serial-port
+    optimistic: true
+    initial_state: false
+    restore_state:
+      state: KEEP
+      storage: flash
+    turn_on_action:
+      - lambda: 'id(midea_climate).set_display_control(esphome::midea::ac::DisplayControl::DISPLAY_CONTROL_UART);'
+    turn_off_action:
+      - lambda: 'id(midea_climate).set_display_control(esphome::midea::ac::DisplayControl::DISPLAY_CONTROL_AUTO);'
 
 # Sensor from HASS for setting up FollowMe temperature
 remote_transmitter:
