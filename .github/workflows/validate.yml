@@ -9,12 +9,14 @@ on:
     paths:
       - "*.yaml"
       - ".github/workflows/**"
+      - ".github/scripts/**"
       - ".yamllint"
   push:
     branches: [main]
     paths:
       - "*.yaml"
       - ".github/workflows/**"
+      - ".github/scripts/**"
       - ".yamllint"
 
 permissions:
@@ -77,6 +79,12 @@ jobs:
             echo "::endgroup::"
           done
           exit $status
+
+      - name: Guard ESP8266 Wi-Fi flash preference offset
+        run: |
+          python .github/scripts/check_esp8266_flash_prefs.py \
+            slwf01pro_v1.1.yaml \
+            slwf01pro_v2.1.yaml
 
       # `esphome config` never builds C++, so a broken ESPHome bump would
       # pass it and only fail on main, after the OTA manifest was
