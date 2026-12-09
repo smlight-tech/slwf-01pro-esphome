@@ -5,9 +5,9 @@
     {
       "chipFamily": "ESP8266",
       "ota": {
-        "md5": "20356b91a21ce67b90c9617c74fc79d5",
-        "path": "https://github.com/smlight-tech/slwf-01pro-esphome/releases/download/build-20261209193932/slwf01pro_v1.1.bin",
-        "release_url": "https://github.com/smlight-tech/slwf-01pro-esphome/releases/tag/build-20261209193932",
+        "md5": "4e6ca26755c5cf1fbb1706310b97477f",
+        "path": "https://github.com/smlight-tech/slwf-01pro-esphome/releases/download/build-20261123090235/slwf01pro_v1.1.bin",
+        "release_url": "https://github.com/smlight-tech/slwf-01pro-esphome/releases/tag/build-20261123090235",
         "summary": "SMLIGHT SLWF-01Pro slwf01pro_v1.1 firmware"
       }
     }
